@@ -1,0 +1,35 @@
+{
+  "name": "fs2-navigate-mcp",
+  "version": "1.0.0",
+  "description": "Fiori deep-link navigation MCP server for SAP FI/AR/AP/BP Joule assistants. Generates clickable Fiori Launchpad URLs from document keys, consuming JSON responses from other MCP tools.",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "nodemon --exec ts-node src/server.ts",
+    "test": "ts-node src/test/test-tool.ts"
+  },
+  "keywords": [
+    "mcp",
+    "sap",
+    "fiori",
+    "joule",
+    "navigation",
+    "btp"
+  ],
+  "author": "National University of Singapore",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "nodemon": "^3.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

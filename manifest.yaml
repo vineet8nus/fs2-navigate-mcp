@@ -1,0 +1,14 @@
+applications:
+  - name: fs2-navigate-mcp
+    memory: 128M
+    disk_quota: 256M
+    instances: 1
+    buildpacks:
+      - nodejs_buildpack
+    command: node dist/server.js
+    health-check-type: http
+    health-check-http-endpoint: /health
+    env:
+      NODE_ENV: production
+      SAP_CLIENT: "250"
+      FLP_BASE_URL: "https://finsys-dev.hec.nus.edu.sg/sap/bc/ui5_ui5/ui2/ushell/shells/abap/FioriLaunchpad.html?sap-client=250#"
