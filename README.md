@@ -72,16 +72,19 @@ curl localhost:8080/health
 ## Deploy to BTP Cloud Foundry
 
 ```bash
-cf login -a https://api.cf.ap11.hana.ondemand.com --sso
+cf login -a https://api.cf.ap11.hana.ondemand.com --sso   # or use passcode
 cf target -o "<your-org>" -s dev
 npm install && npm run build
-cf push
+cf push                                                    # uses manifest.yaml
+cf app fs2-navigate-mcp                                    # confirm "running"
 curl https://fs2-navigate-mcp.cfapps.ap11.hana.ondemand.com/health
 ```
 
+The `deploy.sh` script wraps build + push.
+
 ---
 
-## Register in SAP Build Code
+## Register in SAP Build Code (add to the FI/AR/AP/BP agent)
 
 **1. BTP Destination** (Connectivity → Destinations):
 
@@ -116,3 +119,20 @@ curl https://fs2-navigate-mcp.cfapps.ap11.hana.ondemand.com/health
 | `FLP_BASE_URL` | finsys-dev launchpad URL | **Must end with `#`** |
 | `SAP_CLIENT` | `250` | |
 | `PORT` | `8080` | Injected by CF |
+
+---
+
+## Project layout
+
+```
+src/
+├── server.ts                    StreamableHTTP MCP server (binds $PORT)
+├── config/flp.ts                FLP base URL config + validation
+├── tools/
+│   ├── index.ts                 tool registry (ALL_TOOLS)
+│   └── navigation/
+│       ├── navigate.ts          schema + handler
+│       ├── intents.ts           intent config map (verified + unverified)
+│       └── extract.ts           sourceData parser + field-alias resolver
+└── test/test-tool.ts            URL validation tests
+```
